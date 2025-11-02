@@ -1,0 +1,205 @@
+// Color Variables
+$primary-color: #1d66ff;
+$light-blue: #e3edfb;
+$dark-blue: #272a31;
+$grey-light: #c5cbd4;
+$grey-medium: #5b6069;
+$grey-dark: #7c818c;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+::ng-deep {
+  .master-select {
+    width: 100%;
+
+    .ant-select-selector {
+      border-radius: 8px;
+      border: 1px solid $grey-light;
+      transition: all 0.3s ease;
+      min-height: 40px;
+
+      &:hover {
+        border-color: $primary-color;
+      }
+    }
+
+    .ant-select-focused .ant-select-selector {
+      border-color: $primary-color !important;
+      box-shadow: 0 0 0 2px rgba(29, 102, 255, 0.1);
+    }
+
+    .ant-select-selection-item {
+      color: $dark-blue;
+      font-size: 14px;
+      line-height: 32px;
+    }
+
+    .ant-select-selection-placeholder {
+      color: $grey-medium;
+      font-size: 14px;
+    }
+
+    .ant-select-selection-search-input {
+      font-size: 14px;
+      color: $dark-blue;
+    }
+
+    // Multiple selection styles
+    .ant-select-selection-overflow {
+      .ant-select-selection-item {
+        background: $light-blue;
+        border: 1px solid $primary-color;
+        color: $primary-color;
+        border-radius: 4px;
+        margin: 2px 4px 2px 0;
+        font-size: 13px;
+        padding: 0 8px;
+        height: 24px;
+        line-height: 22px;
+
+        .ant-select-selection-item-remove {
+          color: $primary-color;
+          
+          &:hover {
+            color: darken($primary-color, 10%);
+          }
+        }
+      }
+    }
+
+    // Dropdown arrow icon
+    .ant-select-arrow {
+      color: $grey-dark;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  // Dropdown menu styles
+  .ant-select-dropdown {
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    border: 1px solid $grey-light;
+
+    .ant-select-item {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: $dark-blue;
+      transition: all 0.2s ease;
+      border-radius: 4px;
+      margin: 2px 4px;
+
+      &:hover {
+        background: $light-blue;
+        color: $primary-color;
+      }
+
+      &.ant-select-item-option-selected {
+        background: $light-blue;
+        color: $primary-color;
+        font-weight: 500;
+
+        &:not(.ant-select-item-option-disabled) {
+          .ant-select-item-option-content {
+            color: $primary-color;
+          }
+        }
+      }
+
+      &.ant-select-item-option-active {
+        background: $light-blue;
+      }
+    }
+
+    .ant-select-item-empty {
+      color: $grey-medium;
+      padding: 12px;
+      text-align: center;
+    }
+  }
+
+  // Loading spinner styles
+  .ant-spin-container {
+    min-height: 40px;
+  }
+
+  .ant-spin-spinning {
+    .ant-select-selector {
+      opacity: 0.6;
+    }
+  }
+}
+
+// Form item styles
+::ng-deep {
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+
+  .ant-form-item-control {
+    .ant-form-item-control-input {
+      min-height: auto;
+    }
+  }
+}
+
+// Responsive design
+@media screen and (max-width: 576px) {
+  ::ng-deep {
+    .master-select {
+      .ant-select-selector {
+        min-height: 44px;
+        font-size: 14px;
+      }
+
+      .ant-select-selection-item,
+      .ant-select-selection-placeholder {
+        font-size: 14px;
+        line-height: 38px;
+      }
+    }
+  }
+}
+
+// Focus and active states
+.master-select {
+  &:focus-within {
+    ::ng-deep .ant-select-selector {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba(29, 102, 255, 0.1);
+    }
+  }
+}
+
+// Disabled state
+::ng-deep {
+  .ant-select-disabled {
+    .ant-select-selector {
+      background: #f5f5f5;
+      border-color: $grey-light;
+      color: $grey-medium;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Search input styles
+::ng-deep {
+  .ant-select-selection-search {
+    input {
+      font-size: 14px;
+      color: $dark-blue;
+
+      &::placeholder {
+        color: $grey-medium;
+      }
+    }
+  }
+}
+

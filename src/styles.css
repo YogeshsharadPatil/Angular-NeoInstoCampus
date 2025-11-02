@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Global Body Background */
+body {
+  background: linear-gradient(30deg, #ede3fb 0%, #e3edfb 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Primary Button Styling */
+.ant-btn-primary {
+  border-color: #1d66ff !important;
+  background: #1d66ff !important;
+}
+
+.ant-btn-primary:hover:not(:disabled) {
+  border-color: #1560e6 !important;
+  background: #1560e6 !important;
+}

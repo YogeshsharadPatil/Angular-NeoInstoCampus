@@ -1,0 +1,24 @@
+<nz-form-item>
+  <nz-form-control>
+    <nz-spin [nzSpinning]="isLoading">
+      <nz-select
+        [ngModel]="selectedValues"
+        (ngModelChange)="onSelectionChange($event)"
+        [nzPlaceHolder]="getPlaceholder()"
+        [nzMode]="multiple ? 'multiple' : 'default'"
+        [nzAllowClear]="true"
+        [nzShowSearch]="true"
+        [nzMaxTagCount]="multiple ? 3 : 0"
+        [nzDisabled]="isLoading"
+        class="master-select"
+      >
+        <nz-option
+          *ngFor="let master of masters$ | async"
+          [nzValue]="master.masterId"
+          [nzLabel]="master.masterValue"
+        ></nz-option>
+      </nz-select>
+    </nz-spin>
+  </nz-form-control>
+</nz-form-item>
+

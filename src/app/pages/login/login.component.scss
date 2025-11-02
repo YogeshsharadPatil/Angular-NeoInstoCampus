@@ -1,0 +1,268 @@
+// Color Variables
+$primary-color: #1d66ff;
+$light-blue: #e3edfb;
+$dark-blue: #272a31;
+$grey-light: #c5cbd4;
+$grey-medium: #5b6069;
+$grey-dark: #7c818c;
+$pblue: #001aff;
+$berlin-blue: #0f2a43;
+
+// Global body background
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(30deg, #ede3fb 0%, #e3edfb 100%);
+  animation: fadeIn 0.6s ease-in-out;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.5s ease-out;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  ::ng-deep .ant-card-body {
+    padding: 48px 40px;
+  }
+}
+
+.app-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  color: $dark-blue;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.login-form {
+  width: 100%;
+
+  ::ng-deep {
+    .ant-form-item {
+      margin-bottom: 24px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .ant-form-item-label {
+      padding-bottom: 8px;
+
+      label {
+        color: $dark-blue;
+        font-weight: 500;
+        font-size: 14px;
+      }
+    }
+
+    .ant-form-item-control {
+      .ant-form-item-explain-error {
+        color: #ff4d4f;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+.login-input {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid $grey-light;
+  font-size: 15px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $primary-color;
+  }
+
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px rgba(29, 102, 255, 0.1);
+  }
+
+  &::placeholder {
+    color: $grey-medium;
+  }
+}
+
+::ng-deep {
+  .ant-input-group-wrapper {
+    .ant-input {
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid $grey-light;
+      font-size: 15px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: $primary-color;
+      }
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 2px rgba(29, 102, 255, 0.1);
+      }
+
+      &::placeholder {
+        color: $grey-medium;
+      }
+    }
+
+    .ant-input-group-addon {
+      border: none;
+      background: transparent;
+    }
+  }
+}
+
+.password-toggle {
+  cursor: pointer;
+  color: $grey-dark;
+  font-size: 16px;
+  transition: color 0.3s ease;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.login-button {
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(29, 102, 255, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+::ng-deep .ant-btn-primary {
+  border-color: $primary-color !important;
+  background: $primary-color !important;
+
+  &:hover:not(:disabled) {
+    border-color: darken($primary-color, 5%) !important;
+    background: darken($primary-color, 5%) !important;
+  }
+}
+
+.forgot-password-container {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.forgot-password-link {
+  color: $primary-color;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-weight: 500;
+
+  &:hover {
+    color: darken($primary-color, 10%);
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: darken($primary-color, 15%);
+  }
+}
+
+// Responsive Design
+@media screen and (max-width: 576px) {
+  .login-container {
+    padding: 16px;
+  }
+
+  .login-card {
+    ::ng-deep .ant-card-body {
+      padding: 32px 24px;
+    }
+  }
+
+  .app-title {
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
+
+  .login-input,
+  ::ng-deep .ant-input-group-wrapper .ant-input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .login-button {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+// Error state styling
+::ng-deep {
+  .ant-form-item-has-error {
+    .login-input,
+    .ant-input-group-wrapper .ant-input {
+      border-color: #ff4d4f;
+
+      &:focus {
+        border-color: #ff4d4f;
+        box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
+      }
+    }
+  }
+}
+

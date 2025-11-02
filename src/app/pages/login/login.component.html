@@ -1,0 +1,60 @@
+<div class="login-container">
+  <nz-card class="login-card" [nzBordered]="false">
+    <h1 class="app-title">Fees Tracking</h1>
+    
+    <form nz-form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      
+      <!-- Email Field -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24" nzRequired>Email</nz-form-label>
+        <nz-form-control 
+          nzErrorTip="Please enter a valid email address"
+          [nzValidateStatus]="(loginForm.get('email')?.dirty || loginForm.get('email')?.touched) && loginForm.get('email')?.invalid ? 'error' : ''">
+          <input 
+            nz-input 
+            formControlName="email" 
+            type="email" 
+            placeholder="Enter your email"
+            class="login-input" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Password Field -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24" nzRequired>Password</nz-form-label>
+        <nz-form-control 
+          nzErrorTip="Password is required"
+          [nzValidateStatus]="(loginForm.get('password')?.dirty || loginForm.get('password')?.touched) && loginForm.get('password')?.invalid ? 'error' : ''">
+          <nz-input-group [nzSuffix]="passwordIcon">
+            <input 
+              nz-input 
+              formControlName="password" 
+              [type]="passwordVisible ? 'text' : 'password'" 
+              placeholder="Enter your password"
+              class="login-input" />
+          </nz-input-group>
+          <ng-template #passwordIcon>
+            <span nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="togglePasswordVisibility()" class="password-toggle"></span>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Login Button -->
+      <button 
+        nz-button 
+        nzType="primary" 
+        nzBlock 
+        [nzLoading]="isLoading"
+        [disabled]="loginForm.invalid"
+        class="login-button">
+        Login
+      </button>
+
+      <!-- Forgot Password Link -->
+      <div class="forgot-password-container">
+        <a class="forgot-password-link" (click)="onForgotPassword()">Forgot Password?</a>
+      </div>
+
+    </form>
+  </nz-card>
+</div>
